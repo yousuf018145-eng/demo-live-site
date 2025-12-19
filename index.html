@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>Demo Live Streaming Site</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    h1 {
+      background: #222;
+      color: #fff;
+      padding: 15px;
+      margin: 0;
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .video-box, .chat-box {
+      background: #fff;
+      padding: 15px;
+      width: 300px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .video-placeholder {
+      height: 200px;
+      background: black;
+      color: red;
+      font-size: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 5px;
+    }
+
+    #messages {
+      height: 150px;
+      overflow-y: auto;
+      border: 1px solid #ccc;
+      margin-bottom: 10px;
+      padding: 5px;
+      text-align: left;
+    }
+
+    input {
+      width: 70%;
+      padding: 5px;
+    }
+
+    button {
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+
+    .tip-btn {
+      margin: 20px;
+      padding: 10px 20px;
+      font-size: 16px;
+      background: green;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>Demo Live Streaming Site</h1>
+
+<div class="container">
+
+  <div class="video-box">
+    <h3>Live Video</h3>
+    <div class="video-placeholder">🔴 LIVE</div>
+    <p>(Demo Video Area)</p>
+  </div>
+
+  <div class="chat-box">
+    <h3>Live Chat</h3>
+    <div id="messages"></div>
+    <input type="text" id="msg" placeholder="মেসেজ লিখুন">
+    <button onclick="sendMsg()">Send</button>
+  </div>
+
+</div>
+
+<button class="tip-btn" onclick="sendTip()">💰 Tip (Demo)</button>
+
+<script>
+  function sendMsg() {
+    const msgInput = document.getElementById("msg");
+    const messages = document.getElementById("messages");
+
+    if (msgInput.value.trim() !== "") {
+      const p = document.createElement("p");
+      p.textContent = "👤 Viewer: " + msgInput.value;
+      messages.appendChild(p);
+      msgInput.value = "";
+      messages.scrollTop = messages.scrollHeight;
+    }
+  }
+
+  function sendTip() {
+    alert("✅ Demo Tip Sent!");
+  }
+</script>
+
+</body>
+</html>
